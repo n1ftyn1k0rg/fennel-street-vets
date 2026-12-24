@@ -1,0 +1,179 @@
+@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+
+:root {
+  --ink: #10231c;
+  --green: #0b5d3b;
+  --mint: #e3f1ea;
+  --line: #a9c6b8;
+  --amber: #f2b705;
+  --red: #b3261e;
+  --quiet: #47594f;
+  --level: var(--green);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif; }
+a { color: var(--green); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+h1, h2 { line-height: 1.12; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.5rem); font-weight: 800; }
+h2 { font-size: 1.6rem; font-weight: 750; }
+
+.demo-bar { margin: 0; padding: 10px clamp(18px, 5vw, 64px); background: var(--ink); color: #fff; font-size: 0.93rem; }
+.demo-bar a { color: #fff; font-weight: 700; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 20px clamp(18px, 5vw, 64px); }
+.top p { margin: 0; }
+.brand { font-weight: 800; font-size: 1.2rem; color: var(--green); text-decoration: none; }
+.phone a { font-weight: 700; }
+main { padding: 0 clamp(18px, 5vw, 64px); }
+main.plain { max-width: 780px; padding-block: 48px 72px; }
+main.plain h1 { font-size: 2.4rem; }
+blockquote { margin: 24px 0; padding: 20px 24px; border-left: 6px solid var(--red); background: #fbeceb; }
+
+.check { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; padding: 36px 0 28px; align-items: start; }
+.intro p { max-width: 42ch; font-size: 1.12rem; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+label { display: block; font-weight: 650; margin-bottom: 5px; }
+input, select { width: 100%; height: 48px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: inherit; font: inherit; }
+.unit { display: flex; align-items: center; gap: 10px; }
+.unit select { width: 84px; flex: none; }
+.hint { margin: 5px 0 0; font-size: 0.9rem; color: var(--quiet); }
+button { font: inherit; font-weight: 700; cursor: pointer; }
+#check-form > button { grid-column: 1 / -1; justify-self: start; min-height: 50px; padding: 0 26px; border: 0; border-radius: 6px; background: var(--green); color: #fff; }
+#check-form > button:hover { background: #084a2f; }
+.error { grid-column: 1 / -1; margin: 0; color: var(--red); font-weight: 650; }
+[hidden] { display: none !important; }
+
+.result { padding: 24px 0 40px; border-top: 2px solid var(--ink); }
+.result[data-level="mild_signs"] { --level: #a86f00; }
+.result[data-level="heart"], .result[data-level="seizures"] { --level: var(--red); }
+.syringe { display: block; width: 100%; max-width: 1000px; height: auto; }
+.syringe .barrel { fill: none; stroke: var(--ink); stroke-width: 4; }
+.syringe .plunger, .syringe .needle { fill: var(--ink); }
+.syringe .fluid, #fluid { fill: var(--level); transition: width 0.7s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.syringe .tick { stroke: var(--ink); stroke-width: 2; }
+.syringe .major { stroke-width: 4; }
+.tick-number { font-weight: 800; font-size: 22px; text-anchor: middle; }
+.tick-name { font-size: 18px; text-anchor: middle; }
+#result-text { max-width: 68ch; }
+#result-text h2 { color: var(--level); margin: 2px 0 10px; }
+#result-text p { margin: 0 0 12px; }
+#result-text .dose { font-size: 1.15rem; font-weight: 750; margin: 0; }
+.caution { font-weight: 650; }
+.source { font-size: 0.95rem; }
+
+.assistant { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 48px; margin: 0 calc(-1 * clamp(18px, 5vw, 64px)); padding: 48px clamp(18px, 5vw, 64px); background: var(--mint); }
+.assistant-note, #assistant-status { font-size: 0.95rem; }
+.visit { padding: 44px 0 52px; }
+.visit ul { list-style: none; padding: 0; font-size: 1.1rem; }
+.visit p { max-width: 60ch; }
+footer { padding: 24px clamp(18px, 5vw, 64px) 48px; border-top: 2px solid var(--ink); font-size: 0.95rem; }
+footer p { max-width: 80ch; }
+
+@media (max-width: 860px) {
+  .check, .assistant { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  form { grid-template-columns: minmax(0, 1fr); }
+  .tick-number { font-size: 34px; }
+  .tick-name { font-size: 0; }
+}
+@media (prefers-reduced-motion: reduce) { #fluid { transition: none; } }
+
+/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: "Schibsted Grotesk", system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #10231c;
+  --ns-primary: #0b5d3b;
+  --ns-accent: #0b5d3b;
+  --ns-border: #a9c6b8;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #eef6f1;
+  --ns-muted: #47594f;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+
+/* Titles that take focus from a script are not controls, so they need no ring. */
+[tabindex="-1"]:focus-visible { outline: none; }
+body > dialog, body > dialog h2 { font-family: "Schibsted Grotesk", system-ui, sans-serif; }

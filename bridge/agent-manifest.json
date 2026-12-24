@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "fennel_street_vets"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

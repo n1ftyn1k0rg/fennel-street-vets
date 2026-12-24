@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "paws_now_helpline",
+      "front_man": "paws_now_agent",
+      "aliases": [
+        "paws_now_helpline",
+        "paws_now_agent"
+      ],
+      "url": "paws_now_helpline"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

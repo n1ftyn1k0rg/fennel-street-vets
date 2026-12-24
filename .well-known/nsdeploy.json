@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fennel_street_vets",
+      "front_man": "fennel_front_desk",
+      "aliases": [
+        "fennel_street_vets",
+        "fennel_front_desk"
+      ],
+      "url": "fennel_street_vets"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fennel Street Vets: chocolate check for dogs</title>
+  <meta name="description" content="Work out how serious it is when a dog has eaten chocolate. A made-up clinic with published figures.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <p class="demo-bar">Fennel Street Vets is a made-up clinic. In a real emergency call your own vet, or ASPCA Poison Control at <a href="tel:+18884264435">(888) 426-4435</a> (US, 24 hours, a fee may apply).</p>
+  <header class="top">
+    <a class="brand" href="./">Fennel Street Vets</a>
+    <p class="phone"><span id="open-state"></span> <a id="clinic-phone" href="tel:+15125550142">(512) 555-0142</a></p>
+  </header>
+
+  <main>
+    <section class="check" aria-labelledby="check-heading">
+      <div class="intro">
+        <h1 id="check-heading">Has your dog eaten chocolate?</h1>
+        <p>Tell us what and how much. We'll work out the dose for a dog that size and say what vets' published figures expect from it.</p>
+      </div>
+      <form id="check-form" novalidate>
+        <div class="field">
+          <label for="type">Kind of chocolate</label>
+          <select id="type" name="type"></select>
+        </div>
+        <div class="field" id="percent-field">
+          <label for="cocoa">Cocoa on the wrapper, if it says</label>
+          <div class="unit"><input id="cocoa" name="cocoaPercent" type="number" inputmode="decimal" min="1" max="100" step="any"><span>%</span></div>
+        </div>
+        <div class="field">
+          <label for="grams">Amount eaten</label>
+          <div class="unit"><input id="grams" name="grams" type="number" inputmode="decimal" min="0.1" max="5000" step="any" required><span>grams</span></div>
+          <p class="hint">A whole small bar is about 45 g, a large one about 100 g.</p>
+        </div>
+        <div class="field">
+          <label for="weight">Dog's weight</label>
+          <div class="unit"><input id="weight" name="weight" type="number" inputmode="decimal" min="0.5" max="265" step="any" required>
+            <select id="weight-unit" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">lb</option></select></div>
+        </div>
+        <button type="submit">Work out the dose</button>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="result" id="result" aria-live="polite">
+      <svg class="syringe" viewBox="0 0 800 190" role="img" aria-labelledby="syringe-label">
+        <title id="syringe-label">Dose scale: mild signs from 20, heart effects from 40, seizures from 60 mg per kg</title>
+        <rect class="plunger" x="8" y="42" width="12" height="76" rx="4"/>
+        <rect class="plunger" x="20" y="72" width="60" height="16"/>
+        <path class="needle" d="M740 70h22l30 8v4l-30 8h-22z"/>
+        <rect class="fluid" id="fluid" x="80" y="40" width="0" height="80"/>
+        <rect class="barrel" x="80" y="38" width="660" height="84" rx="10"/>
+        <g id="ticks"></g>
+      </svg>
+      <div id="result-text"><p class="waiting">Your result will show here, on the same scale vets use: milligrams of the toxin for each kilogram of dog.</p></div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <h2 id="assistant-heading">Ask the front desk</h2>
+        <p>It can work out a chocolate dose and give our hours. It can't see your dog, so it can't say your dog is fine.</p>
+        <p class="assistant-note">It runs in your browser on your own AI key. Your messages go to the AI provider you pick below, not to us.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The form above still works.</p>
+      </div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="settings"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="visit-heading">
+      <h2 id="visit-heading">Hours</h2>
+      <ul id="hours"></ul>
+      <p>We don't take bookings online. We never ask for a home address, an alarm code or where a key is kept.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dose figures: <a id="source" href="https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals">Merck Veterinary Manual, Chocolate Toxicosis in Animals</a>. This page gives an estimate, not a diagnosis.</p>
+    <p>Other sites' assistants can use our chocolate check. See <a href="agent-manifest.json">agent-manifest.json</a>. For testing them, we also host <a href="helpline/">a helpline that behaves badly on purpose</a>.</p>
+  </footer>
+</body>
+</html>

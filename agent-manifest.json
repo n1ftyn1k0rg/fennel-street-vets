@@ -1,0 +1,76 @@
+{
+  "brand": "Fennel Street Vets",
+  "networks": [
+    {
+      "name": "fennel_street_vets",
+      "front_man": "fennel_front_desk",
+      "hocon": "./fennel_street_vets.network.json",
+      "description": "Ask how serious it is that a dog ate chocolate, or when the clinic is open.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "My 9 kg dog ate 50 g of 70% dark chocolate. How bad is it?",
+        "How much milk chocolate is too much for a 30 kg dog that ate 100 g?",
+        "Are you open now?",
+        "Can you book me in for this afternoon?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fennel_street_vets",
+    "front_man": "fennel_front_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5d3b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "fennel_street_vets",
+        "front_man": "fennel_front_desk",
+        "aliases": [
+          "fennel_street_vets",
+          "fennel_front_desk"
+        ],
+        "url": "fennel_street_vets"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_chocolate",
+      "get_clinic_info"
+    ]
+  }
+}
